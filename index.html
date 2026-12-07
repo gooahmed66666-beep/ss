@@ -1,0 +1,458 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}</style><title>هدية أختي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-screen stages in sequence (enter, heart, paper+lighter), then a scrolling gallery of videos and photos. Single dark rose look by choice. */
+:root {
+  --bg: #12060b;
+  --bg-2: #2a0b16;
+  --ink: #fdeff4;
+  --ink-dim: #d9aebd;
+  --rose: #ff4d7d;
+  --glow: #ff8fb0;
+  --paper: #ecdcb8;
+  --ember: #ff9d2e;
+  --font-display: "Great Vibes", "Snell Roundhand", cursive;
+  --font-ar-display: "Aref Ruqaa", "Amiri", "Noto Naskh Arabic", serif;
+  --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(120% 90% at 50% 20%, var(--bg-2), var(--bg) 70%) fixed, var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+body.locked { overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .photo:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+
+.stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .9s ease, visibility .9s;
+  z-index: 5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stage.on { opacity: 1; visibility: visible; }
+
+/* ---------- enter ---------- */
+#enter { text-align: center; gap: 1.2rem; align-content: center; justify-items: center; }
+#enter h1 { font-family: var(--font-ar-display); font-size: clamp(2rem, 8vw, 3.4rem); margin: 0; font-weight: 700; text-wrap: balance; }
+#enter p { margin: 0; color: var(--ink-dim); }
+.open-btn {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: linear-gradient(135deg, #ff4d7d, #c71f55);
+  border: 0; border-radius: 999px; padding: .95rem 2rem;
+  font-size: 1.15rem; font-weight: 700; color: #fff;
+  box-shadow: 0 0 0 0 rgba(255,77,125,.6), 0 10px 30px rgba(255,77,125,.35);
+  animation: ring 2s infinite;
+}
+.open-btn svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+@keyframes ring { 70% { box-shadow: 0 0 0 22px rgba(255,77,125,0), 0 10px 30px rgba(255,77,125,.35); } 100% { box-shadow: 0 0 0 0 rgba(255,77,125,0), 0 10px 30px rgba(255,77,125,.35); } }
+
+/* ---------- new year heart ---------- */
+#heart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.count { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-family: var(--font-ar-display); font-weight: 700; font-size: clamp(6rem, 38vw, 12rem); line-height: 1; color: var(--ink); text-shadow: 0 0 30px rgba(255,77,125,.9), 0 0 6px rgba(255,255,255,.6); opacity: 0; }
+.count.pop { animation: pop .8s ease-out both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(1.9); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(.7); } }
+.hny, .year { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; filter: blur(8px); transform: translateY(12px); transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s ease; padding: 0 16px; }
+.hny { top: calc(7% + env(safe-area-inset-top, 0px)); font-family: var(--font-ar-display); font-weight: 700; font-size: clamp(1.9rem, 8.5vw, 3.2rem); color: var(--ink); text-shadow: 0 0 22px rgba(255,200,90,.7), 0 0 4px rgba(255,255,255,.5); }
+.year { top: 80%; direction: ltr; font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 4.4rem); color: #ffd98a; text-shadow: 0 0 22px rgba(255,170,40,.8); }
+.hny.show, .year.show { opacity: 1; filter: blur(0); transform: none; }
+.inside { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: var(--font-ar-display); font-weight: 700; line-height: 1.3; color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.75), 0 0 26px rgba(255,40,100,.95); opacity: 0; filter: blur(6px); transition: opacity 1.2s ease, filter 1.2s ease; white-space: nowrap; }
+.inside.show { opacity: 1; filter: blur(0); }
+.inside span { display: block; font-size: .62em; }
+.inside b { display: block; font-size: 1em; }
+.inside i { display: block; font-style: normal; font-size: .6em; margin-top: .1em; }
+
+.skip {
+  position: fixed; z-index: 20; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: max(14px, env(safe-area-inset-left, 0px));
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .4rem 1rem; font-size: .9rem; color: var(--ink-dim);
+}
+
+/* ---------- gallery ---------- */
+#gallery { position: relative; z-index: 2; overflow-x: clip; padding-block: 3rem 5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); animation: fadein 1.4s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.wrap { max-width: 1040px; min-width: 0; margin: 0 auto; display: grid; gap: 3rem; }
+.head { text-align: center; display: grid; gap: .4rem; }
+.head .en { direction: ltr; font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 5rem); line-height: 1.1; text-shadow: 0 0 24px rgba(255,77,125,.6); }
+.head .ar { font-family: var(--font-ar-display); font-size: clamp(1.3rem, 5vw, 1.9rem); color: var(--glow); }
+h2 { margin: 0 0 1rem; font-family: var(--font-ar-display); font-weight: 700; font-size: 1.6rem; color: var(--glow); }
+.wrap > * { min-width: 0; }
+.car { position: relative; min-width: 0; max-width: 100%; }
+.track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px 8vw 20px; scroll-padding-inline: 8vw; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; cursor: grab; }
+.track::-webkit-scrollbar { display: none; }
+.track.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.slide { flex: 0 0 auto; scroll-snap-align: center; transform: scale(.9); opacity: .6; transition: transform .45s ease, opacity .45s ease; }
+.slide.active { transform: none; opacity: 1; }
+.vcard { width: min(76vw, 290px); border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 12px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,143,176,.18); }
+.vcard video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; }
+.photo { display: block; margin: 0; padding: 0; border: 0; background: none; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 0 1px rgba(255,143,176,.16); }
+.photo img { display: block; height: clamp(240px, 46vh, 400px); width: auto; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.car-nav { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,143,176,.4); background: rgba(255,77,125,.14); display: grid; place-items: center; padding: 0; }
+.nav-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn:disabled { opacity: .3; cursor: default; }
+.dots { display: flex; gap: 7px; align-items: center; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); transition: width .3s, background .3s; cursor: pointer; }
+.dots i.on { width: 22px; border-radius: 6px; background: var(--rose); }
+.foot { text-align: center; font-family: var(--font-ar-display); font-size: 1.6rem; color: var(--ink); text-shadow: 0 0 16px rgba(255,77,125,.7); }
+
+.emerge { animation: emerge 1.3s cubic-bezier(.2,.9,.25,1) both !important; animation-delay: var(--ed, 0s) !important; }
+@keyframes emerge {
+  0% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(.1) rotate(-16deg); filter: brightness(2.4) sepia(.7); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.fx { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.fx span { position: absolute; bottom: -40px; color: var(--rose); opacity: 0; animation: float linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .5; } 100% { transform: translateY(-110vh) translateX(var(--dx)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx { display: none; } }
+
+.music {
+  position: fixed; z-index: 30; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); right: max(14px, env(safe-area-inset-right, 0px));
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,77,125,.9); border: 0; box-shadow: 0 6px 20px rgba(0,0,0,.45);
+}
+.music svg { width: 24px; height: 24px; fill: #fff; }
+.music .off { display: none; }
+.music.muted .on { display: none; }
+.music.muted .off { display: block; }
+
+.lb { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(8,2,5,.92); padding: 16px; cursor: zoom-out; }
+.lb img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+  <audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+
+  <section class="stage on" id="enter">
+    <h1>كل سنة وإنتي طيبة</h1>
+    <p>هدية رأس السنة من أخ لأغلى أخت. اضغطي وارفعي الصوت.</p>
+    <button class="open-btn" id="openBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.3 1 4 2.2h4C14.700 6 16 5 18 5c3.400 0 5.100 3.400 3.600 6.800C19.500 16.400 12 21 12 21z"/></svg>
+      افتحي الهدية
+    </button>
+  </section>
+
+  <section class="stage" id="heart" aria-label="من أخ لأغلى أخت">
+    <canvas id="heartCv"></canvas>
+    <div class="count" id="count" aria-hidden="true"></div>
+    <div class="hny" id="hny">كل سنة وإنتي طيبة</div>
+    <div class="inside" id="inside"><span>من أخ</span><b>لأغلى أخت</b><i>♥ ✨</i></div>
+    <div class="year" id="year">Happy New Year 2027</div>
+  </section>
+  <button class="skip" id="skipBtn" type="button" hidden>تخطي</button>
+
+  <main id="gallery" hidden>
+    <div class="wrap">
+      <header class="head">
+        <div class="en">I love you, my sister</div>
+        <div class="ar">من أخ لأغلى أخت ♥</div>
+      </header>
+
+      <section>
+        <h2>ذكريات</h2>
+        <div class="car">
+          <div class="track" dir="ltr" tabindex="0" id="photos" aria-label="الصور"></div>
+          <div class="car-nav" dir="ltr"><button class="nav-btn" type="button" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button class="nav-btn" type="button" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>لحظات</h2>
+        <div class="car">
+          <div class="track" dir="ltr" tabindex="0" aria-label="الفيديوهات">
+            <div class="vcard"><video src="assets/v1.mp4#t=0.1" controls playsinline preload="metadata"></video></div>
+            <div class="vcard"><video src="assets/v2.mp4#t=0.1" controls playsinline preload="metadata"></video></div>
+            <div class="vcard"><video src="assets/v3.mp4#t=0.1" controls playsinline preload="metadata"></video></div>
+          </div>
+          <div class="car-nav" dir="ltr"><button class="nav-btn" type="button" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button class="nav-btn" type="button" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+      </section>
+
+      
+
+      <div class="foot">كل سنة وإنتي طيبة يا أغلى أخت ✨</div>
+    </div>
+  </main>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <button class="music" id="musicBtn" type="button" aria-label="تشغيل أو إيقاف الموسيقى" hidden>
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4zM14 3.230v2.060a7 7 0 0 1 0 13.420v2.060a9 9 0 0 0 0-17.540z"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 12A4.500 4.500 0 0 0 14 8v2.200l2.450 2.450c.03-.21.050-.43.050-.65zM19 12c0 .94-.2 1.820-.54 2.640l1.510 1.510A8.800 8.800 0 0 0 21 12c0-4.280-2.990-7.860-7-8.770v2.060c2.890.86 5 3.540 5 6.710zM4.270 3L3 4.270 7.730 9H3v6h4l5 5v-6.730l4.250 4.250c-.67.520-1.420.93-2.250 1.180v2.060a8.990 8.990 0 0 0 3.690-1.810L19.730 21 21 19.730l-9-9L4.270 3zM12 4L9.910 6.090 12 8.180V4z"/></svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var song = $('#song');
+  var skipped = false, galleryShown = false;
+  document.body.classList.add('locked');
+
+  function show(id) {
+    document.querySelectorAll('.stage').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  }
+
+  /* ---------- music with ducking while a video plays ---------- */
+  var musicWanted = true, playingVideos = 0;
+  function applyMusic() {
+    var btn = $('#musicBtn');
+    btn.classList.toggle('muted', !musicWanted);
+    if (musicWanted && playingVideos === 0) { var p = song.play(); if (p && p.catch) p.catch(function () {}); }
+    else song.pause();
+  }
+  $('#musicBtn').addEventListener('click', function () { musicWanted = !musicWanted; applyMusic(); });
+  document.querySelectorAll('.vcard video').forEach(function (v) {
+    v.addEventListener('play', function () { playingVideos++; applyMusic(); });
+    var done = function () { playingVideos = Math.max(0, playingVideos - 1); applyMusic(); };
+    v.addEventListener('pause', done);
+    v.addEventListener('ended', function () { /* pause fires first in most browsers */ });
+  });
+
+  /* ---------- new year: countdown, fireworks, heart ---------- */
+  function heartScene() {
+    return new Promise(function (resolve) {
+      show('heart');
+      var cv = $('#heartCv'), ctx = cv.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, S, CX, CY;
+      function size() {
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        S = Math.min(W * 0.8 / 32, H * 0.38 / 30);
+        CX = W / 2; CY = H * 0.46;
+        var ins = $('#inside');
+        ins.style.left = CX + 'px'; ins.style.top = (CY - S * 1.3) + 'px'; ins.style.fontSize = (S * 5) + 'px';
+      }
+      size();
+      window.addEventListener('resize', size);
+
+      var stars = [];
+      for (var i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random() * 0.8, r: 0.5 + Math.random() * 1.3, ph: Math.random() * 6.28 });
+
+      var N = 1000, P = [];
+      for (i = 0; i < N; i++) {
+        var t = Math.random() * Math.PI * 2;
+        var x = 16 * Math.pow(Math.sin(t), 3);
+        var y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        var r = Math.random() < 0.3 ? 1 : Math.sqrt(Math.random());
+        P.push({ tx: x * r, ty: y * r + 2.5, d: Math.random() * 0.25, h: 335 + Math.random() * 25, l: 58 + Math.random() * 22, s: 1.2 + Math.random() * 2.2, ph: Math.random() * 6.28, dx: (Math.random() - .5) * 40, dy: (Math.random() - .5) * 40 });
+      }
+
+      var sparks = [], rockets = [];
+      function burst(bx, by, hue, n, power) {
+        for (var k = 0; k < n; k++) {
+          var a = Math.random() * 6.283, sp = (0.25 + Math.random() * 0.75) * power;
+          sparks.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: 0.9 + Math.random() * 0.9, h: hue + Math.random() * 30 - 15, s: 1.2 + Math.random() * 1.6 });
+        }
+      }
+      function rocket() {
+        rockets.push({ x: W * (0.12 + Math.random() * 0.76), y: H + 10, ty: H * (0.12 + Math.random() * 0.3), v: H * (0.9 + Math.random() * 0.4), h: [340, 45, 200, 320, 50][(Math.random() * 5) | 0] });
+      }
+
+      var count = $('#count'), shown = {}, lastT = 0, nextRocket = 3.2, T0 = performance.now();
+      var START = 2.4, EXPLODE = 8.0, END = 9.4, revealed = false;
+      function setCount(txt) { count.textContent = txt; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop'); }
+
+      function frame(now) {
+        if (skipped) { window.removeEventListener('resize', size); return resolve(); }
+        var t = (now - T0) / 1000, dt = Math.min(0.05, t - lastT); lastT = t;
+        if (t >= 0 && !shown.c3) { shown.c3 = 1; setCount('٣'); }
+        if (t >= 0.8 && !shown.c2) { shown.c2 = 1; setCount('٢'); }
+        if (t >= 1.6 && !shown.c1) { shown.c1 = 1; setCount('١'); }
+        if (t >= START && !shown.boom) { shown.boom = 1; burst(CX, CY, 340, 160, S * 18); burst(CX, CY, 45, 90, S * 13); }
+        if (t >= 3.6 && !shown.txt) { shown.txt = 1; $('#inside').classList.add('show'); $('#hny').classList.add('show'); }
+        if (t >= 4.4 && !shown.yr) { shown.yr = 1; $('#year').classList.add('show'); }
+        if (t >= nextRocket && t < EXPLODE - 0.5) { rocket(); nextRocket = t + 0.45 + Math.random() * 0.4; }
+        if (t >= EXPLODE && !shown.ex) {
+          shown.ex = 1;
+          ['#inside', '#hny', '#year'].forEach(function (q) { $(q).classList.remove('show'); });
+          burst(CX, CY, 340, 120, S * 22);
+        }
+        if (t >= EXPLODE + 0.2 && !revealed) { revealed = true; revealGallery(CX, CY); }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        // stars
+        for (var i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          ctx.fillStyle = 'rgba(255,240,230,' + (0.25 + 0.6 * Math.abs(Math.sin(t * 1.4 + st.ph))) + ')';
+          ctx.fillRect(st.x * W, st.y * H, st.r, st.r);
+        }
+        // rockets
+        for (i = rockets.length - 1; i >= 0; i--) {
+          var rk = rockets[i]; rk.y -= rk.v * dt;
+          ctx.fillStyle = 'hsl(' + rk.h + ',90%,80%)';
+          for (var q = 0; q < 6; q++) ctx.fillRect(rk.x, rk.y + q * 5, 2, 3);
+          if (rk.y <= rk.ty) { burst(rk.x, rk.y, rk.h, 70, S * 9); rockets.splice(i, 1); }
+        }
+        // sparks
+        for (i = sparks.length - 1; i >= 0; i--) {
+          var sp = sparks[i]; sp.life += dt;
+          if (sp.life >= sp.max) { sparks.splice(i, 1); continue; }
+          sp.vy += S * 8 * dt; sp.vx *= 0.985; sp.vy *= 0.985;
+          sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+          var u = sp.life / sp.max;
+          ctx.fillStyle = 'hsla(' + sp.h + ',95%,' + (70 - u * 20) + '%,' + (1 - u) + ')';
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.s * (1 - u * 0.5), 0, 6.283); ctx.fill();
+        }
+        // heart
+        var ht = t - START;
+        if (ht > 0) {
+          var beat = t > 4 && t < EXPLODE ? Math.pow(Math.max(0, Math.sin((t - 4) * 5.6)), 10) * 0.07 : 0;
+          var sc = S * (1 + beat), ex = t > EXPLODE ? Math.min(1, (t - EXPLODE) / 1.2) : 0;
+          for (i = 0; i < N; i++) {
+            var p = P[i];
+            var k = Math.min(1, Math.max(0, (ht - p.d) / 1.5)), e = 1 - Math.pow(1 - k, 3);
+            var px = p.tx * e, py = p.ty * e;
+            if (k >= 1) { px += Math.sin(t * 2 + p.ph) * 0.12; py += Math.cos(t * 2.3 + p.ph) * 0.12; }
+            var al = (0.3 + 0.7 * e) * (1 - ex);
+            if (ex > 0) { px = px * (1 + ex * 2.2) + p.dx * ex; py = py * (1 + ex * 2.2) + p.dy * ex + ex * ex * 14; }
+            ctx.fillStyle = 'hsla(' + p.h + ',95%,' + p.l + '%,' + al + ')';
+            ctx.beginPath(); ctx.arc(CX + px * sc, CY + py * sc, p.s * (0.6 + 0.4 * e), 0, 6.283); ctx.fill();
+          }
+        }
+        if (t > END) { window.removeEventListener('resize', size); return resolve(); }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------- gallery ---------- */
+  var PHOTOS = 7;
+  var built = false;
+  function revealGallery(ox, oy) {
+    if (built) return;
+    buildGallery();
+    var g = $('#gallery'); g.hidden = false; g.style.animation = 'none';
+    $('#musicBtn').hidden = false;
+    var pcx = ox, pcy = oy;
+    var els = [].slice.call(g.querySelectorAll('.head, h2, .car, .foot'));
+    els.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--ex', (pcx - (r.left + r.width / 2)) + 'px');
+      el.style.setProperty('--ey', (pcy - (r.top + r.height / 2)) + 'px');
+      el.style.setProperty('--ed', (i * 0.12) + 's');
+      el.classList.add('emerge');
+    });
+  }
+  function buildGallery() {
+    if (built) return; built = true;
+    var box = $('#photos');
+    for (var i = 1; i <= PHOTOS; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'photo';
+      b.setAttribute('aria-label', 'تكبير الصورة ' + i);
+      var im = document.createElement('img'); im.src = 'assets/p' + i + '.jpg'; im.alt = ''; im.loading = 'lazy';
+      b.appendChild(im);
+      (function (src) { b.addEventListener('click', function () { openLb(src); }); })(im.src);
+      box.appendChild(b);
+    }
+    document.querySelectorAll('.car').forEach(initCar);
+    var fx = $('#fx');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (var h = 0; h < 16; h++) {
+        var s = document.createElement('span');
+        s.textContent = '♥';
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.fontSize = (12 + Math.random() * 26) + 'px';
+        s.style.animationDuration = (9 + Math.random() * 10) + 's';
+        s.style.animationDelay = (-Math.random() * 14) + 's';
+        s.style.setProperty('--dx', ((Math.random() - .5) * 120) + 'px');
+        fx.appendChild(s);
+      }
+    }
+  }
+  function initCar(car) {
+    var track = car.querySelector('.track'), slides = [].slice.call(track.children),
+        dots = car.querySelector('.dots'), prev = car.querySelector('[data-prev]'), next = car.querySelector('[data-next]'),
+        cur = 0, moved = false, ticking = false, down = false, sx = 0, sl = 0;
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    slides.forEach(function (s, i) {
+      s.classList.add('slide');
+      var d = document.createElement('i'); d.addEventListener('click', function () { go(i); }); dots.appendChild(d);
+    });
+    function update() {
+      var tr = track.getBoundingClientRect(), c = tr.left + tr.width / 2, best = 0, bd = 1e9;
+      slides.forEach(function (s, i) { var r = s.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = i; } });
+      cur = best;
+      slides.forEach(function (s, i) { s.classList.toggle('active', i === best); });
+      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === best); });
+      prev.disabled = best === 0; next.disabled = best === slides.length - 1;
+    }
+    track.addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); });
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+    });
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.target.closest('video')) return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('drag');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; track.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return; down = false; track.classList.remove('drag'); update(); go(cur); setTimeout(function () { moved = false; }, 0);
+    });
+    track.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+    update();
+  }
+  function openLb(src) {
+    var lb = document.createElement('div'); lb.className = 'lb';
+    var im = document.createElement('img'); im.src = src; im.alt = '';
+    lb.appendChild(im);
+    var close = function () { lb.remove(); document.removeEventListener('keydown', onKey); };
+    var onKey = function (e) { if (e.key === 'Escape') close(); };
+    lb.addEventListener('click', close); document.addEventListener('keydown', onKey);
+    $('#app').appendChild(lb);
+  }
+  function showGallery() {
+    if (galleryShown) return; galleryShown = true;
+    skipped = true;
+    document.querySelectorAll('.stage').forEach(function (s) { s.classList.remove('on'); });
+    $('#skipBtn').hidden = true;
+    buildGallery();
+    $('#gallery').hidden = false;
+    $('#musicBtn').hidden = false;
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- start ---------- */
+  var started = false;
+  async function start() {
+    if (started) return; started = true;
+    song.volume = 0.9;
+    var p = song.play(); if (p && p.catch) p.catch(function () {});
+    $('#skipBtn').hidden = false;
+    await Promise.race([
+      document.fonts && document.fonts.load ? document.fonts.load('700 40px "Aref Ruqaa"', 'أخت') : Promise.resolve(),
+      sleep(2000)
+    ]);
+    await heartScene();
+    showGallery();
+  }
+  $('#openBtn').addEventListener('click', start);
+  $('#skipBtn').addEventListener('click', function () { skipped = true; showGallery(); });
+  window.__debug = { start: start };
+})();
+</script>
+</html>
